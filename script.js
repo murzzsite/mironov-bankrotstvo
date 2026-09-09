@@ -47,8 +47,12 @@
 
     if (payload._gotcha) return;
 
-    if (!payload.name || (!payload.phone && !payload.contact)) {
-      alert('Заполните имя и контактные данные');
+    if (!payload.phone) {
+      alert('Укажите номер телефона');
+      return;
+    }
+    if (!payload.consent) {
+      alert('Нужно согласие на обработку персональных данных, чтобы отправить заявку');
       return;
     }
 
@@ -85,7 +89,7 @@
   });
 
   const targets = document.querySelectorAll(
-    '.adv, .srv, .step, .review, .contact-card, .faq__item, .form, .hero__card, .price-card'
+    '.adv, .srv, .step, .review, .contact-card, .faq__item, .form, .hero__card, .price-card, .situation, .price-cta'
   );
   targets.forEach(el => el.classList.add('reveal'));
   const io = new IntersectionObserver(entries => {
